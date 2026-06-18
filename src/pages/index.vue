@@ -5,13 +5,16 @@
         <digit-number
           v-for="(text, idx) in timeleftText"
           :key="idx"
-          color="white"
+          color="cyan"
           :data="text"
         />
       </v-col>
 
       <v-col class="text-center" cols="12">
-        <h1>{{ list.currentItem || '沒有事項' }}</h1>
+        <h1>
+          {{ list.currentItem || '無代誌' }}
+          <v-icon v-if="time.isBreakTime && list.currentItem === 'Take a break'" icon="mdi-coffee" />
+        </h1>
       </v-col>
 
       <v-col class="text-center d-flex ga-5 justify-center" cols="12">
@@ -72,7 +75,7 @@
     // 如果是停止狀態開始倒數、目前沒有事項
     // 從待辦事項中取出第一個放入目前事項
     if (status.value === STATUS.STOP && list.currentItem === '') {
-      list.currentItem = time.isBreakTime ? '休息一下' : list.items.shift().text
+      list.currentItem = time.isBreakTime ? 'Take a break' : list.items.shift().text
     }
 
     status.value = STATUS.COUNTING
@@ -95,7 +98,7 @@
     audio.play()
 
     const { show, isSupported, permissionGranted } = useWebNotification({
-      title: '事項完成',
+      title: 'Done!',
       body: list.currentItem,
       icon: new URL('@/assets/food.png', import.meta.url).href,
     })
